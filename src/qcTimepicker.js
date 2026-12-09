@@ -109,7 +109,7 @@ function formatTime(format, seconds) {
         if (Object.prototype.hasOwnProperty.call(data, symbol)) {
             format = format.replace(
                 new RegExp('(\\\\)?(' + symbol + ')', 'g'),
-                regexCallback
+                regexCallback,
             );
         }
     }
@@ -184,7 +184,7 @@ var methods = {
                 ) {
                     options.minTime = timeToSeconds(
                         that.min || that.getAttribute('min'),
-                        true
+                        true,
                     );
                 } else if (options.minTime instanceof Date) {
                     options.minTime = dateInstanceToSeconds(options.minTime);
@@ -198,7 +198,7 @@ var methods = {
                 ) {
                     options.maxTime = timeToSeconds(
                         that.max || that.getAttribute('max'),
-                        true
+                        true,
                     );
                 } else if (options.maxTime instanceof Date) {
                     options.maxTime = dateInstanceToSeconds(options.maxTime);
@@ -321,7 +321,7 @@ var methods = {
         return this.filter('input[data-qctimepicker-id]')
             .each(function () {
                 var el = document.getElementById(
-                    this.getAttribute('data-qctimepicker-id')
+                    this.getAttribute('data-qctimepicker-id'),
                 );
                 el.parentNode.removeChild(el);
 
@@ -336,7 +336,7 @@ var methods = {
         return this.filter('input[data-qctimepicker-id]')
             .each(function () {
                 var el = document.getElementById(
-                    this.getAttribute('data-qctimepicker-id')
+                    this.getAttribute('data-qctimepicker-id'),
                 );
 
                 if ('required' in o) {
@@ -371,7 +371,7 @@ var methods = {
         return this.filter('input[data-qctimepicker-id]')
             .each(function () {
                 var el = document.getElementById(
-                    this.getAttribute('data-qctimepicker-id')
+                    this.getAttribute('data-qctimepicker-id'),
                 );
 
                 if (
@@ -392,7 +392,7 @@ var methods = {
         return this.filter('input[data-qctimepicker-id]')
             .each(function () {
                 var el = document.getElementById(
-                    this.getAttribute('data-qctimepicker-id')
+                    this.getAttribute('data-qctimepicker-id'),
                 );
 
                 if (this.value === '' || el.selectedIndex <= 1) {
@@ -414,7 +414,7 @@ $.fn.qcTimepicker = function (args) {
     if (methods[args]) {
         return methods[args].apply(
             this,
-            Array.prototype.slice.call(arguments, 1)
+            Array.prototype.slice.call(arguments, 1),
         );
     }
 

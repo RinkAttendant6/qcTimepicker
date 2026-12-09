@@ -73,7 +73,7 @@ QUnit.module('Tests', (hooks) => {
             for (i = 1; i <= 4; i += 1) {
                 assert.ok(
                     document.getElementById('test' + i + '-qcTimepicker')
-                        .disabled
+                        .disabled,
                 );
             }
         },
@@ -82,7 +82,7 @@ QUnit.module('Tests', (hooks) => {
             var qc, i;
 
             $fixture.append(
-                '<input class=time id=test1 type=time step=7200 />'
+                '<input class=time id=test1 type=time step=7200 />',
             );
             $fixture.append('<input class=time id=test2 type=time step=0 />');
             $fixture.append('<input class=time id=test3 type=time step=-1 />');
@@ -100,7 +100,7 @@ QUnit.module('Tests', (hooks) => {
                 assert.strictEqual(
                     document.getElementById('test' + i + '-qcTimepicker')
                         .children[2].value,
-                    '00:30:00'
+                    '00:30:00',
                 );
             }
         },
@@ -112,16 +112,16 @@ QUnit.module('Tests', (hooks) => {
             $fixture.append('<input id=test1 type=time min=08:00:00 />');
             $fixture.append('<input id=test2 type=time max=16:00:00 />');
             $fixture.append(
-                '<input id=test3 type=time min=08:00:00 max=16:00:00 />'
+                '<input id=test3 type=time min=08:00:00 max=16:00:00 />',
             );
             $fixture.append(
-                '<input id=test4 type=time min=foo max=02:00:00 />'
+                '<input id=test4 type=time min=foo max=02:00:00 />',
             );
             $fixture.append(
-                '<input id=test5 type=time min=23:00:00 max=foo />'
+                '<input id=test5 type=time min=23:00:00 max=foo />',
             );
             $fixture.append(
-                '<input id=test6 type=time max=08:00:00 min=16:00:00 />'
+                '<input id=test6 type=time max=08:00:00 min=16:00:00 />',
             );
             $fixture.append('<input id=test7 type=time min=25:00:00 />');
             $fixture.append('<input id=test8 type=time min=-2 />');
@@ -131,7 +131,7 @@ QUnit.module('Tests', (hooks) => {
             $fixture.append('<input id=test12 type=time min="" />');
 
             $fixture.append(
-                '<input id=test13 type=time min=08:00:00 max=16:00:00 />'
+                '<input id=test13 type=time min=08:00:00 max=16:00:00 />',
             );
 
             for (i = 1; i <= 12; i += 1) {
@@ -195,7 +195,7 @@ QUnit.module('Tests', (hooks) => {
             assert.strictEqual($('#qcTimepicker-1', $fixture).length, 1);
             assert.strictEqual(
                 $('select[id^="qcTimepicker-"]', $fixture).length,
-                2
+                2,
             );
         },
 
@@ -365,7 +365,7 @@ QUnit.module('Tests', (hooks) => {
                 assert.strictEqual(
                     document.getElementById('test' + i + '-qcTimepicker')
                         .children[2].value,
-                    '00:30:00'
+                    '00:30:00',
                 );
             }
         },
@@ -374,7 +374,7 @@ QUnit.module('Tests', (hooks) => {
             var elLabel;
 
             $fixture.append(
-                '<label id=foo for=test1>Foo</label><input id=test1 />'
+                '<label id=foo for=test1>Foo</label><input id=test1 />',
             );
 
             $('#test1').qcTimepicker();
@@ -391,7 +391,7 @@ QUnit.module('Tests', (hooks) => {
                 assert.strictEqual(
                     document.getElementById('test1-qcTimepicker') ===
                         document.activeElement,
-                    true
+                    true,
                 );
             }
         },
@@ -402,15 +402,15 @@ QUnit.module('Tests', (hooks) => {
             $fixture.append('<input id=test3 placeholder=foo />');
             $fixture.append('<input id=test4 />');
             $fixture.append(
-                '<input id=test5 type=time data-placeholder=foo />'
+                '<input id=test5 type=time data-placeholder=foo />',
             );
             $fixture.append('<input id=test6 type=time />');
             $fixture.append(
-                '<input id=test7 type=time data-placeholder=foo />'
+                '<input id=test7 type=time data-placeholder=foo />',
             );
             $fixture.append('<input id=test8 type=time />');
             $fixture.append(
-                '<input id=test9 data-placeholder=foo placeholder=bar />'
+                '<input id=test9 data-placeholder=foo placeholder=bar />',
             );
 
             $('#test1, #test2, #test5, #test6').qcTimepicker();
@@ -421,47 +421,47 @@ QUnit.module('Tests', (hooks) => {
             assert.strictEqual(
                 document.getElementById('test1-qcTimepicker').firstChild
                     .innerHTML,
-                'foo'
+                'foo',
             );
             assert.strictEqual(
                 document.getElementById('test2-qcTimepicker').firstChild
                     .innerHTML,
-                $.fn.qcTimepicker.defaults.placeholder
+                $.fn.qcTimepicker.defaults.placeholder,
             );
             assert.strictEqual(
                 document.getElementById('test3-qcTimepicker').firstChild
                     .innerHTML,
-                'foo'
+                'foo',
             );
             assert.strictEqual(
                 document.getElementById('test4-qcTimepicker').firstChild
                     .innerHTML,
-                'bar'
+                'bar',
             );
             assert.strictEqual(
                 document.getElementById('test5-qcTimepicker').firstChild
                     .innerHTML,
-                'foo'
+                'foo',
             );
             assert.strictEqual(
                 document.getElementById('test6-qcTimepicker').firstChild
                     .innerHTML,
-                $.fn.qcTimepicker.defaults.placeholder
+                $.fn.qcTimepicker.defaults.placeholder,
             );
             assert.strictEqual(
                 document.getElementById('test7-qcTimepicker').firstChild
                     .innerHTML,
-                'foo'
+                'foo',
             );
             assert.strictEqual(
                 document.getElementById('test8-qcTimepicker').firstChild
                     .innerHTML,
-                'bar'
+                'bar',
             );
             assert.strictEqual(
                 document.getElementById('test9-qcTimepicker').firstChild
                     .innerHTML,
-                'foo'
+                'foo',
             );
         },
 
@@ -565,7 +565,7 @@ QUnit.module('Tests', (hooks) => {
 
             assert.ok(
                 $('#test1-qcTimepicker', $fixture).hasClass('bar') &&
-                    $('#test1-qcTimepicker', $fixture).hasClass('baz')
+                    $('#test1-qcTimepicker', $fixture).hasClass('baz'),
             );
         },
 
@@ -657,7 +657,7 @@ QUnit.module('Tests', (hooks) => {
             $fixture.append('<input class=time id=test3 />');
             $fixture.append('<input class=time id=test4 value=00:00:00 />');
             $fixture.append(
-                '<input class=time id=test5 type=time value=23:59:00 />'
+                '<input class=time id=test5 type=time value=23:59:00 />',
             );
 
             $('.time').qcTimepicker();
@@ -706,7 +706,7 @@ QUnit.module('Tests', (hooks) => {
             $fixture.append('<input class=time id=test3 />');
             $fixture.append('<input class=time id=test4 value=00:00:00 />');
             $fixture.append(
-                '<input class=time id=test5 type=time value=23:59:00 />'
+                '<input class=time id=test5 type=time value=23:59:00 />',
             );
 
             $('.time').qcTimepicker();
@@ -814,13 +814,13 @@ QUnit.module('Tests', (hooks) => {
 
             $fixture.append('<input class=time type=time id=test1 />');
             $fixture.append(
-                '<input class=time type=time id=test2 value=00:00:00 />'
+                '<input class=time type=time id=test2 value=00:00:00 />',
             );
             $fixture.append(
-                '<input class=time type=time id=test3 value=14:00:00 />'
+                '<input class=time type=time id=test3 value=14:00:00 />',
             );
             $fixture.append(
-                '<input class=time type=time id=test4 value=23:30:00 />'
+                '<input class=time type=time id=test4 value=23:30:00 />',
             );
 
             $('.time').qcTimepicker();
@@ -914,13 +914,13 @@ QUnit.module('Tests', (hooks) => {
 
             $fixture.append('<input class=time type=time id=test1 />');
             $fixture.append(
-                '<input class=time type=time id=test2 value=23:30:00 />'
+                '<input class=time type=time id=test2 value=23:30:00 />',
             );
             $fixture.append(
-                '<input class=time type=time id=test3 value=14:00:00 />'
+                '<input class=time type=time id=test3 value=14:00:00 />',
             );
             $fixture.append(
-                '<input class=time type=time id=test4 value=00:00:00 />'
+                '<input class=time type=time id=test4 value=00:00:00 />',
             );
 
             $('.time').qcTimepicker();
