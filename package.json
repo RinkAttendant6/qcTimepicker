@@ -10,28 +10,36 @@
     "url": "https://github.com/RinkAttendant6/qcTimepicker.git"
   },
   "license": "MPL-2.0",
+  "type": "module",
   "peerDependencies": {
     "jquery": "^1.2||^2||^3"
   },
   "devDependencies": {
-    "@web/test-runner": "^0.18.3",
+    "@eslint/js": "^10.0.1",
+    "@rollup/plugin-terser": "^1.1.0",
+    "@web/test-runner": "^1.0",
     "@web/test-runner-playwright": "^1.0.2",
-    "eslint": "^8.39.0",
-    "eslint-config-prettier": "^8.8.0",
-    "eslint-plugin-qunit": "^6.1.0",
-    "husky": "^9.0.11",
-    "lint-staged": "^15.2.7",
-    "prettier": "2.8.8",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2",
+    "eslint-plugin-qunit": "^8.2",
+    "globals": "^17.15.0",
+    "husky": "^9.1",
+    "lint-staged": "^17.7",
+    "prettier": "3.10.2",
     "qunit": "^2.26",
-    "rollup": "^2.60.1",
-    "rollup-plugin-clear": "^2.0.7",
+    "rollup": "^4.70",
     "rollup-plugin-copy": "^3.4.0",
-    "rollup-plugin-terser": "^7.0.2",
+    "rollup-plugin-delete": "^3.0.2",
     "web-test-runner-qunit": "^2.0.0"
+  },
+  "overrides": {
+    "web-test-runner-qunit": {
+      "@web/test-runner": "$@web/test-runner"
+    }
   },
   "scripts": {
     "build": "rollup --config",
-    "lint": "eslint src/*.js",
+    "lint": "eslint .",
     "prepack": "npm run build",
     "test": "web-test-runner \"test/*.test.js\" --node-resolve --playwright --browsers chromium firefox --coverage",
     "prepare": "husky"
