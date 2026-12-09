@@ -1,8 +1,4 @@
-import { playwrightLauncher } from '@web/test-runner-playwright';
-
 export default {
-    files: ['test/**/*.test.js'],
-    nodeResolve: true,
     plugins: [
         {
             name: 'jquery-default-export',
@@ -15,10 +11,13 @@ export default {
             },
         },
     ],
-    browserLogs: true,
     testFramework: {
         path: './node_modules/web-test-runner-qunit/dist/autorun.js',
         config: {},
     },
-    browsers: [playwrightLauncher({ product: 'chromium' })],
+    coverageConfig: {
+        report: true,
+        reportDir: 'coverage',
+        reporters: ['lcov', 'cobertura'],
+    },
 };

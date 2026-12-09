@@ -33,7 +33,7 @@
     "build": "rollup --config",
     "lint": "eslint src/*.js",
     "prepack": "npm run build",
-    "test": "web-test-runner",
+    "test": "web-test-runner \"test/*.test.js\" --node-resolve --playwright --browsers chromium firefox --coverage",
     "prepare": "husky"
   }
 }
