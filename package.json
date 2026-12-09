@@ -15,12 +15,14 @@
     "jquery": "^1.2||^2||^3"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@rollup/plugin-terser": "^1.1.0",
     "@web/test-runner": "^1.0",
     "@web/test-runner-playwright": "^1.0.2",
-    "eslint": "^8.39.0",
-    "eslint-config-prettier": "^8.8.0",
-    "eslint-plugin-qunit": "^6.1.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2",
+    "eslint-plugin-qunit": "^8.2",
+    "globals": "^17.15.0",
     "husky": "^9.1",
     "lint-staged": "^17.7",
     "prettier": "2.8.8",
@@ -37,7 +39,7 @@
   },
   "scripts": {
     "build": "rollup --config",
-    "lint": "eslint src/*.js",
+    "lint": "eslint .",
     "prepack": "npm run build",
     "test": "web-test-runner \"test/*.test.js\" --node-resolve --playwright --browsers chromium firefox --coverage",
     "prepare": "husky"

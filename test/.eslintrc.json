@@ -1,9 +1,0 @@
-{
-    "env": {
-        "browser": true,
-        "jquery": true,
-        "node": true,
-        "qunit": true
-    },
-    "extends": "plugin:qunit/recommended"
-}
