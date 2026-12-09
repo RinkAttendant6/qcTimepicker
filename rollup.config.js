@@ -1,7 +1,7 @@
-import pkg from './package.json';
-import clear from 'rollup-plugin-clear';
+import pkg from './package.json' with { type: 'json' };
 import copy from 'rollup-plugin-copy';
-import { terser } from 'rollup-plugin-terser';
+import del from 'rollup-plugin-delete';
+import terser from '@rollup/plugin-terser';
 
 const header = `/*! ${pkg.name} - v${pkg.version} | (c) ${(new Date()).getFullYear()} ${pkg.author}
 Licensed under the Mozilla Public License, version 2.0 */`;
@@ -19,9 +19,7 @@ export default {
         sourcemap: true
     },
     plugins: [
-        clear({
-            targets: ['dist']
-        }),
+        del({ targets: 'dist' }),
         copy({
             targets: [
                 {
