@@ -689,7 +689,7 @@ QUnit.module('Tests', (hooks) => {
             };
 
             for (v in values) {
-                if (values.hasOwnProperty(v)) {
+                if (Object.hasOwn(values, v)) {
                     assert.deepEqual(values[v], dates[v]);
                 }
             }
@@ -738,7 +738,7 @@ QUnit.module('Tests', (hooks) => {
             };
 
             for (v in values) {
-                if (values.hasOwnProperty(v)) {
+                if (Object.hasOwn(values, v)) {
                     assert.deepEqual(dates[v], values[v]);
                 }
             }
