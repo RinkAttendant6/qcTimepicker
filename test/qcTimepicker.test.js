@@ -1,7 +1,12 @@
-(($) => {
-    'use strict';
+import $ from 'jquery';
+import '../src/qcTimepicker.js';
 
+QUnit.module('Tests', (hooks) => {
     let $fixture;
+
+    hooks.beforeEach(() => {
+        $fixture = $('#qunit-fixture');
+    });
 
     const tests = {
         init: (assert) => {
@@ -939,15 +944,9 @@
         },
     };
 
-    QUnit.module('Tests', {
-        beforeEach: function () {
-            $fixture = $('#qunit-fixture');
-        },
-    });
-
     for (const t in tests) {
-        if (tests.hasOwnProperty(t)) {
+        if (Object.hasOwn(tests, t)) {
             QUnit.test(t, tests[t]);
         }
     }
-})(jQuery);
+});
